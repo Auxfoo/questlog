@@ -1,0 +1,114 @@
+# QuestLog 🎮
+
+**A "Goodreads for Video Games" mobile application built with Flutter & Node.js.**
+
+QuestLog allows users to track their video game collection, discover new titles, manage their backlog, and document their gaming journey with reviews and personal notes.
+
+![QuestLog Banner](assets/icons/app_icon.png)
+
+## 🚀 Features
+
+### 📚 Library Management
+*   **Organize Your Collection**: Categorize games into *Playing*, *Completed*, *Backlog*, and *Dropped*.
+*   **Progress Tracking**: Update your progress percentage with a single tap.
+*   **Sorting & Filtering**: Sort by Date Added, Alphabetical, or Progress.
+
+### 🔍 Discovery & Search
+*   **Power Search**: Instant search results powered by the RAWG.io API.
+*   **Browse Categories**: Explore lists for *New Releases*, *Top Rated*, *Indie*, *RPG*, and more.
+*   **Game Details**: View rich metadata, including release dates, developers, platforms, screenshots, and trailers.
+
+### 📝 Social Journal
+*   **Rate & Review**: Rate games on a 5-star scale and write detailed reviews.
+*   **Community Reviews**: See what others are saying about a game.
+
+### 📊 Profile & Statistics
+*   **Visual Stats**: View charts and counts of your playing habits.
+*   **Completion Rate**: Track how many games you've actually finished.
+*   **Customization**: Upload a profile picture from your Gallery (Mobile) or PC (Desktop).
+
+### ⚙️ Settings
+*   **Theme Support**: Toggle between Light and Dark modes.
+*   **Data Management**: Export your library data or clear local cache.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend (Mobile/Desktop)
+*   **Framework**: [Flutter](https://flutter.dev/) (Dart) 3.6+
+*   **State Management**: [GetX](https://pub.dev/packages/get) (MVC Pattern)
+*   **Navigation**: GetX Named Routes
+*   **Local Storage**: [GetStorage](https://pub.dev/packages/get_storage)
+
+### Backend (API)
+*   **Runtime**: [Node.js](https://nodejs.org/) & [Express](https://expressjs.com/)
+*   **Database**: [Supabase](https://supabase.com/) (PostgreSQL)
+*   **External API**: [RAWG.io](https://rawg.io/apidocs) (Game Metadata)
+
+---
+
+## 🏗️ Architecture
+
+This project follows a strict **Clean Architecture / MVC** pattern using GetX Modules.
+
+```
+lib/
+├── app/
+│   ├── data/
+│   │   ├── models/       # Data models (Game, Review, User)
+│   │   ├── providers/    # API clients (Dio)
+│   │   └── repositories/ # Data abstraction layer
+│   ├── modules/
+│   │   ├── home/         # Home (Dashboard) Logic & UI
+│   │   ├── library/      # Library Logic & UI
+│   │   ├── game_detail/  # Game Details Logic & UI
+│   │   └── ...           # Other modules (Profile, Search, Auth)
+│   └── routes/           # Centralized Routing (AppPages)
+```
+
+---
+
+## ⚡ Getting Started
+
+### Prerequisites
+*   Flutter SDK
+*   Node.js & npm
+*   A Supabase Project
+*   A RAWG.io API Key
+
+### Backend Setup
+1.  Navigate to the backend folder:
+    ```bash
+    cd backend
+    ```
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+3.  Create a `.env` file in `backend/` and add your credentials:
+    ```env
+    PORT=3000
+    SUPABASE_URL=your_supabase_url
+    SUPABASE_KEY=your_supabase_key
+    JWT_SECRET=your_jwt_secret
+    RAWG_API_KEY=your_rawg_key
+    ```
+4.  Start the server:
+    ```bash
+    npm start
+    ```
+
+### Frontend Setup
+1.  Navigate to the project root:
+    ```bash
+    cd ..
+    ```
+2.  Install Flutter dependencies:
+    ```bash
+    flutter pub get
+    ```
+3.  Run the app:
+    ```bash
+    flutter run
+    ```
