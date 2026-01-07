@@ -9,6 +9,7 @@ abstract class AppRoutes {
   static const String gameDetail = '/game-detail';
   static const String settings = '/settings';
   static const String profile = '/profile';
+  static const String categoryGames = '/category-games';
 }
 
 /// Simplified Route aliases for internal use.

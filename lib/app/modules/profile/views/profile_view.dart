@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../controllers/profile_controller.dart';
@@ -105,23 +107,7 @@ class ProfileView extends GetView<ProfileController> {
                             ],
                     ),
                     child: ClipOval(
-                      child: controller.profileImagePath.value != null
-                          ? Image.file(
-                              File(controller.profileImagePath.value!),
-                              fit: BoxFit.cover,
-                            )
-                          : Center(
-                              child: Text(
-                                controller.username.value.isNotEmpty
-                                    ? controller.username.value[0].toUpperCase()
-                                    : 'G',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 48,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
+                      child: _buildProfileImage(),
                     ),
                   ),
                   Positioned(
@@ -203,6 +189,51 @@ class ProfileView extends GetView<ProfileController> {
             : const SizedBox.shrink()),
       ],
     );
+  }
+
+  /// Builds the profile image widget, handling both web and native platforms
+  Widget _buildProfileImage() {
+    // Priority: 1. New Upload (Bytes) -> 2. Remote URL (Supabase) -> 3. Local File -> 4. Initials
+    if (controller.profileImageBytes.value != null) {
+      return Image.memory(
+        controller.profileImageBytes.value!,
+        fit: BoxFit.cover,
+        width: 120,
+        height: 120,
+      );
+    } else if (controller.profileImageUrl.value != null) {
+      // Show Supabase Image
+      return CachedNetworkImage(
+        imageUrl: controller.profileImageUrl.value!,
+        fit: BoxFit.cover,
+        width: 120,
+        height: 120,
+        placeholder: (context, url) => const CircularProgressIndicator(),
+        errorWidget: (context, url, error) => const Icon(Icons.error),
+      );
+    } else if (!kIsWeb && controller.profileImagePath.value != null) {
+      // Only use File on non-web platforms (Legacy/Offline)
+      return Image.file(
+        File(controller.profileImagePath.value!),
+        fit: BoxFit.cover,
+        width: 120,
+        height: 120,
+      );
+    } else {
+      // Default avatar with initials
+      return Center(
+        child: Text(
+          controller.username.value.isNotEmpty
+              ? controller.username.value[0].toUpperCase()
+              : 'G',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 48,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );
+    }
   }
 
   Widget _buildStatsCards(BuildContext context) {

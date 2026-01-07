@@ -487,18 +487,10 @@ class LibraryView extends GetView<LibraryController> {
                   const SizedBox(width: 12),
 
                   // Progress percentage
-                  // Quick Update Slider (One-Tap Interaction)
+                  // Quick Update Slider (Display Only)
                   QuickUpdateSlider(
-                    initialProgress: currentProgress,
+                    progress: currentProgress,
                     isDark: isDark,
-                    onChanged: (val) {
-                      // Update transient state for standard progress bar
-                      controller.onProgressChanged(item.id, val);
-                    },
-                    onSave: (val) {
-                      // Save to backend
-                      controller.saveProgress(item.id, val);
-                    },
                   ),
                 ],
               ),

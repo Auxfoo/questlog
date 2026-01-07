@@ -314,7 +314,8 @@ class HomeContent extends GetView<HomeController> {
     });
   }
 
-  Widget _buildSectionHeader(BuildContext context, String title) {
+  Widget _buildSectionHeader(BuildContext context, String title,
+      {String? category}) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SliverToBoxAdapter(
@@ -336,7 +337,7 @@ class HomeContent extends GetView<HomeController> {
               child: Text(title),
             ),
             GestureDetector(
-              onTap: () => controller.onNavTap(1), // Go to search
+              onTap: () => controller.navigateToCategory(title, category),
               child: const Text(
                 'See all',
                 style: TextStyle(
@@ -357,13 +358,13 @@ class HomeContent extends GetView<HomeController> {
       // Loading state
       if (controller.isLoading.value) {
         return SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
           sliver: SliverGrid(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               childAspectRatio: 0.72,
               crossAxisSpacing: 14,
-              mainAxisSpacing: 14,
+              mainAxisSpacing: 20,
             ),
             delegate: SliverChildBuilderDelegate(
               (context, index) => const ShimmerGameCard(),
@@ -382,13 +383,13 @@ class HomeContent extends GetView<HomeController> {
 
       // Success state
       return SliverPadding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         sliver: SliverGrid(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             childAspectRatio: 0.72,
             crossAxisSpacing: 14,
-            mainAxisSpacing: 14,
+            mainAxisSpacing: 20,
           ),
           delegate: SliverChildBuilderDelegate(
             (context, index) {

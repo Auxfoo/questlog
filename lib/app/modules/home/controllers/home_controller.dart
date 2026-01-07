@@ -95,6 +95,37 @@ class HomeController extends GetxController {
     Get.offAllNamed(AppRoutes.login);
   }
 
+  /// Navigate to category games screen
+  void navigateToCategory(String sectionTitle, String? category) {
+    // Map section titles to category types and genre IDs
+    final Map<String, Map<String, dynamic>> categoryConfig = {
+      'Trending': {'type': 'trending', 'genreId': 0},
+      'New Releases': {'type': 'new', 'genreId': 0},
+      'Coming Soon': {'type': 'upcoming', 'genreId': 0},
+      'All-Time Top Rated': {'type': 'top_rated', 'genreId': 0},
+      'Indie Darlings': {'type': 'genre', 'genreId': 51},
+      'Epic RPGs': {'type': 'genre', 'genreId': 5},
+      'High-Octane Action': {'type': 'genre', 'genreId': 4},
+      'Brain Teasers': {'type': 'genre', 'genreId': 7},
+      'Trigger Happy': {'type': 'genre', 'genreId': 2},
+      'Need for Speed': {'type': 'genre', 'genreId': 1},
+      'Platformer Classics': {'type': 'genre', 'genreId': 83},
+    };
+
+    final config =
+        categoryConfig[sectionTitle] ?? {'type': 'trending', 'genreId': 0};
+
+    // Navigate to category games screen
+    Get.toNamed(
+      AppRoutes.categoryGames,
+      arguments: {
+        'title': sectionTitle,
+        'type': config['type'],
+        'genreId': config['genreId'],
+      },
+    );
+  }
+
   // ═══════════════════════════════════════════════════════════════
   // PRIVATE METHODS
   // ═══════════════════════════════════════════════════════════════

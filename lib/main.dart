@@ -1,7 +1,9 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/core/controllers/theme_controller.dart';
 import 'app/core/theme/app_theme.dart';
@@ -9,6 +11,17 @@ import 'app/core/utils/network_service.dart';
 import 'app/core/utils/storage_service.dart';
 import 'app/core/widgets/celebration_overlay.dart';
 import 'app/routes/app_pages.dart';
+
+/// Custom ScrollBehavior to enable mouse drag scrolling on web
+/// This fixes horizontal scrolling issues in Chrome/web browsers
+class AppScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+        PointerDeviceKind.trackpad,
+      };
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +34,13 @@ Future<void> main() async {
 
   // Initialize GetStorage for local persistence
   await GetStorage.init();
+
+  // Initialize Supabase with hardcoded credentials from .env
+  await Supabase.initialize(
+    url: 'https://bwtlywavfunqtjxnpjuu.supabase.co',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3dGx5d2F2ZnVucXRqeG5wanV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc2NDg3MjEsImV4cCI6MjA4MzIyNDcyMX0.8MWnJTA29wD0m6K616dzFrhUDpZfjINHmcqFwPfgaL0',
+  );
 
   // Register global services (permanent = true means they persist across the entire app lifecycle)
   await Get.putAsync<StorageService>(() => StorageService().init(),
@@ -47,6 +67,9 @@ class QuestLogApp extends StatelessWidget {
           // App info
           title: 'QuestLog',
           debugShowCheckedModeBanner: false,
+
+          // Enable mouse/trackpad drag scrolling on web
+          scrollBehavior: AppScrollBehavior(),
 
           // Theme configuration - reactive to ThemeController
           theme: AppTheme.lightTheme,

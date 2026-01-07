@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 
 import '../../../core/utils/storage_service.dart';
+import '../../../data/providers/auth_provider.dart';
 import '../../../routes/app_routes.dart';
 
 /// Controller for splash screen.
@@ -34,6 +35,29 @@ class SplashController extends GetxController {
           final storage = Get.find<StorageService>();
           isAuthenticated = storage.isAuthenticated;
           debugPrint('SplashController: isAuthenticated = $isAuthenticated');
+
+          // If authenticated, verify token and get fresh profile
+          if (isAuthenticated) {
+            try {
+              // Creating AuthProvider directly since it's not in binding yet
+              // We need to fetch fresh profile because local storage might be stale
+              // or failed to save due to size limits (quota)
+              final authProvider = Get.put(AuthProvider());
+              final user = await authProvider.getProfile();
+              await storage.saveUser(user);
+              debugPrint('SplashController: Profile refreshed');
+            } catch (e) {
+              debugPrint('SplashController: Failed to refresh profile: $e');
+              // Optional: if token invalid, logout?
+              // For now, allow proceeding if we have local token,
+              // but ProfileController might show error or stale data
+              if (e.toString().contains('401')) {
+                isAuthenticated = false;
+                await storage.removeToken();
+                await storage.removeUser();
+              }
+            }
+          }
         } else {
           debugPrint('SplashController: StorageService not registered');
         }

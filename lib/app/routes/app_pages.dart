@@ -17,6 +17,8 @@ import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
+import '../modules/category_games/bindings/category_games_binding.dart';
+import '../modules/category_games/views/category_games_view.dart';
 import 'app_routes.dart';
 
 /// Centralized route configuration.
@@ -81,6 +83,12 @@ class AppPages {
       name: AppRoutes.profile,
       page: () => const ProfileView(),
       binding: ProfileBinding(),
+      transition: Transition.rightToLeft,
+    ),
+    GetPage<CategoryGamesView>(
+      name: AppRoutes.categoryGames,
+      page: () => const CategoryGamesView(),
+      binding: CategoryGamesBinding(),
       transition: Transition.rightToLeft,
     ),
   ];

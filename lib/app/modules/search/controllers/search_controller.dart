@@ -51,10 +51,20 @@ class SearchController extends GetxController {
       searchQuery.value = searchTextController.text;
     });
 
-    // Auto-focus search field
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      searchFocusNode.requestFocus();
-    });
+    // Check if arguments were passed (e.g., from "See all" button)
+    final args = Get.arguments;
+    if (args != null && args is Map<String, dynamic> && args['query'] != null) {
+      final initialQuery = args['query'] as String;
+      searchTextController.text = initialQuery;
+      searchQuery.value = initialQuery;
+      // Trigger immediate search for the category
+      _performSearch(initialQuery);
+    } else {
+      // Auto-focus search field only if no pre-filled query
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        searchFocusNode.requestFocus();
+      });
+    }
   }
 
   @override

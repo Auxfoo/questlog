@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -7,6 +7,11 @@ import 'package:get_storage/get_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+// ignore: avoid_web_libraries_in_flutter, deprecated_member_use
+import 'dart:html' if (dart.library.io) 'package:questlog/stub_html.dart'
+    as html;
+// Conditionally import dart:io for mobile/desktop only
+import 'dart:io' if (dart.library.html) 'package:questlog/stub_io.dart' as io;
 
 import '../../../core/controllers/theme_controller.dart';
 import '../../../core/utils/storage_service.dart';
@@ -137,19 +142,16 @@ class SettingsController extends GetxController {
 
       // Convert to JSON
       final jsonString = const JsonEncoder.withIndent('  ').convert(exportData);
-
-      // Save to temp file and share
-      final directory = await getTemporaryDirectory();
       final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final file = File('${directory.path}/questlog_export_$timestamp.json');
-      await file.writeAsString(jsonString);
+      final filename = 'questlog_export_$timestamp.json';
 
-      // Share the file
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'QuestLog Library Export',
-        text: 'My QuestLog gaming library data',
-      );
+      if (kIsWeb) {
+        // Web: Use browser download
+        await _downloadFileWeb(jsonString, filename);
+      } else {
+        // Mobile/Desktop: Use share_plus
+        await _shareFileMobile(jsonString, filename);
+      }
 
       Get.snackbar(
         'Export Successful',
@@ -167,6 +169,36 @@ class SettingsController extends GetxController {
     } finally {
       isExporting.value = false;
     }
+  }
+
+  /// Download file on web using browser API
+  Future<void> _downloadFileWeb(String content, String filename) async {
+    // Use html package for web download
+    final bytes = utf8.encode(content);
+    final blob = html.Blob([bytes], 'application/json');
+    final url = html.Url.createObjectUrlFromBlob(blob);
+
+    final anchor = html.AnchorElement(href: url)
+      ..setAttribute('download', filename)
+      ..style.display = 'none';
+
+    html.document.body?.children.add(anchor);
+    anchor.click();
+    html.document.body?.children.remove(anchor);
+    html.Url.revokeObjectUrl(url);
+  }
+
+  /// Share file on mobile/desktop using share_plus
+  Future<void> _shareFileMobile(String content, String filename) async {
+    final directory = await getTemporaryDirectory();
+    final file = io.File('${directory.path}/$filename');
+    await file.writeAsString(content);
+
+    await Share.shareXFiles(
+      [XFile(file.path)],
+      subject: 'QuestLog Library Export',
+      text: 'My QuestLog gaming library data',
+    );
   }
 
   /// Clear cached data with confirmation
@@ -230,7 +262,8 @@ class SettingsController extends GetxController {
     // For iOS
     const appStoreUrl = 'https://apps.apple.com/app/questlog/id000000000';
 
-    final url = Platform.isIOS ? appStoreUrl : playStoreUrl;
+    // Use GetPlatform for web compatibility
+    final url = GetPlatform.isIOS ? appStoreUrl : playStoreUrl;
 
     try {
       final uri = Uri.parse(url);

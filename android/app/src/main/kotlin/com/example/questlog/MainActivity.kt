@@ -1,4 +1,4 @@
-package com.example.gaming_app
+package com.example.questlog
 
 import io.flutter.embedding.android.FlutterActivity
 

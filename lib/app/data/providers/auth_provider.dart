@@ -116,6 +116,27 @@ class AuthProvider {
     }
   }
 
+  /// Update user avatar
+  /// [avatarBase64] - Base64 encoded image data, or null to remove avatar
+  Future<User> updateAvatar(String? avatarBase64) async {
+    try {
+      final Response<Map<String, dynamic>> response = await _dio.patch(
+        '/auth/avatar',
+        data: {
+          'avatar_base64': avatarBase64,
+        },
+      );
+
+      if (response.statusCode == 200 && response.data != null) {
+        return User.fromJson(response.data!['data'] as Map<String, dynamic>);
+      }
+
+      throw Exception('Failed to update avatar');
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
   Exception _handleDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:

@@ -1,6 +1,6 @@
 {
-    "name": "gaming_app",
-    "short_name": "gaming_app",
+    "name": "QuestLog",
+    "short_name": "QuestLog",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#hex_code",
