@@ -124,3 +124,23 @@ lib/
     ```bash
     flutter run
     ```
+4.  **Configuration**:
+    *   Open `lib/main.dart`.
+    *   Locate the `Supabase.initialize` call (around line 40).
+    *   Replace `url` and `anonKey` with your own Supabase project credentials.
+
+### 🔑 Obtaining Credentials
+*   **Supabase**:
+    *   Go to your Project Dashboard -> Settings -> API.
+    *   Copy **Project URL** and **anon public** key.
+*   **RAWG**:
+    *   Sign up at [rawg.io/apidocs](https://rawg.io/apidocs).
+    *   Get your free API Key.
+
+### ❓ Troubleshooting
+*   **"Connection refused"**:
+    *   Ensure your backend server is running (`npm start`).
+    *   If running on an Android Emulator, ensure your backend uses `0.0.0.0` or your machine's IP, and the app points to `10.0.2.2`.
+*   **Images not loading**:
+    *   Check that your `avatars` bucket is set to **Public** in Supabase Storage settings.
+
