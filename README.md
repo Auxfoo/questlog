@@ -99,6 +99,18 @@ lib/
     npm start
     ```
 
+### Supabase Setup
+1.  Create a new Supabase project.
+2.  Run the following SQL snippet in the SQL Editor to set up the database schema (if not using migrations):
+    *(Note: Refer to backend/schema.sql if available, otherwise just ensure you have the required tables).*
+3.  **Storage Setup** (Crucial for Profile Pictures):
+    *   Go to **Storage** in your Supabase dashboard.
+    *   Create a new bucket named `avatars`.
+    *   **IMPORTANT**: Toggle "Public Bucket" to **ON**.
+    *   Add a policy to allow authenticated users to upload:
+        *   Allowed operations: `INSERT`, `UPDATE`, `SELECT`
+        *   Target roles: `authenticated` (or `anon` if testing without auth)
+
 ### Frontend Setup
 1.  Navigate to the project root:
     ```bash
